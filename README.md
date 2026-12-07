@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- Waving Gradient Header Banner -->
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1120,50:1E293B,100:00D2FF&height=220&section=header&text=Jitendra%20Yadav&fontSize=52&fontColor=F8FAFC&font=Outfit&animation=twinkling&fontAlignY=36&desc=Senior%20DevOps%20%26%20DevSecOps%20Engineer%20%7C%20Cloud%20Solutions%20Architect&descSize=17&descAlignY=62&descColor=A78BFA" width="100%" alt="Jitendra Yadav Banner"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0A1120,50:1E293B,100:00D2FF&height=220&section=header&text=Jitendra%20Yadav&fontSize=52&fontColor=F8FAFC&font=Outfit&animation=twinkling&fontAlignY=36&desc=Senior%20DevOps%20%2F%20DevSecOps%20Engineer%20%7C%20Cloud%20Solutions%20Architect&descSize=17&descAlignY=62&descColor=A78BFA" width="100%" alt="Jitendra Yadav Banner"/>
 
 <!-- Dual Animated Typing SVGs -->
 <a href="https://github.com/Jitendra-Yadav-Tech">
@@ -240,6 +240,42 @@ flowchart LR
 | **Terraform Language Features** | `Modules` (Generic Modules), `Data Block`, `Local Block`, `Dynamic Block`, `Output Block`, `Lifecycle Block`, `Optional Attributes` |
 | **Scale & Logic Patterns** | `Conditional` + `Dynamic` Terraform Functions, `Count` & `Loop` (`for_each`) in Production, `Provisioners` / `Custom_data` |
 | **State & Multi-Account Ops** | `Terraform Workspaces`, `Taint`, `Multisubscription` deployment, dedicated `Resource Group` + `Storage Account` state isolation |
+
+### Branching Strategies (Trunk-Based vs. Git Flow), Build/Deploy & DevSecOps Shift-Left
+
+```mermaid
+flowchart LR
+    subgraph Trunk["Trunk-Based Branching Strategy (Long-Lived: main)"]
+        Feat1["feature/1"] --> PR1["PR"]
+        PR1 --> MainT["main"]
+        MainT --> EnvD["dev"] --> DevP["dev-pipeline"]
+        MainT --> EnvQ["qa"] --> QaP["qa-pipeline"]
+        MainT --> EnvP["prod"] --> ProdP["prod-pipeline"]
+    end
+
+    subgraph GitFlow["Git Flow Branching Strategy (Azure Repo: main/master, develop)"]
+        FeatGF["feature/checkout & feature/accounts"] --> Sonar["SonarQube, Security Scan & Build (Shift-Left)"]
+        Sonar --> Develop["develop"]
+        Develop --> DevPipeGF["dev-pipeline --> Dev VM (Developers)"]
+        Develop --> Rel["release/1.0 & release1.2"]
+        Rel --> QaPipeGF["qa-pipeline --> QA VM (Testing Team)"]
+        Rel --> ProdPipeGF["prod-pipeline --> Prod VM (End Users)"]
+        Rel --> MainGF["main"]
+        Hotfix["hotfix/1"] --> MainGF
+    end
+
+    subgraph BuildDeploy["Build & Deploy Artifacts"]
+        Build["Build: npm install, npm run build, Upload Dist"] --> Dist["Artifacts (dist)"]
+        Dist --> Deploy["Deploy: Download Artifacts, Copy to /var/www/html"]
+    end
+```
+
+| Strategy / Principle | Implementation Standard |
+| :--- | :--- |
+| **Trunk-Based Strategy** | Single long-lived `main` branch; `feature/*` merges via PR; triggers `dev-pipeline`, `qa-pipeline`, and `prod-pipeline` to Azure Cloud |
+| **Git Flow Strategy** | Long-lived `main/master` & `develop` in `Azure Repo`; `feature/checkout`, `feature/accounts`, `release/*`, and `hotfix/*` branches |
+| **DevSecOps — Shift Left** | `SonarQube`, security scan, and build gates run on PRs before merging into `develop` or `main` |
+| **Build & Artifact Policy** | **Frontend:** Built per environment (`npm install`, `npm run build`, `Upload Dist` to `/var/www/html`) · **Java / .NET:** Build once, deploy to multiple environments |
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0A1120,50:A78BFA,100:0A1120&height=3" width="100%" alt="Divider"/>
 
